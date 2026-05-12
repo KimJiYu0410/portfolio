@@ -1,0 +1,201 @@
+.profile {
+  position: relative;
+  background: #ffd364;
+  // background: linear-gradient(to bottom,  #ffd364 0%,#e8ed92 100%);
+
+  @include res() {
+    padding: 0 15px;
+  }
+
+  .inner {
+    background: rgba($color: $color-white, $alpha: 0.5);
+    border: 1px solid $color-white;
+    border-radius: 16px;
+
+    @include res() {
+      padding: 24px;
+      height: 530px;
+      overflow-y: auto;
+    }
+  }
+  .content_wrap {
+    padding: 72px 16px 56px 80px;
+    display: flex;
+    justify-content: center;
+    gap: 64px;
+
+    @include res() {
+      padding: 0;
+      flex-direction: column;
+      gap: $size-gap;
+    }
+
+    .left {
+      .img_box {
+        margin: 0 0 24px 0;
+        img {
+          width: 300px;
+        }
+      }
+      dl {
+        display: flex;
+        margin: 0 0 16px 0;
+        dt {
+          font-weight: 600;
+          width: 72px;
+        }
+      }
+      @include res() {
+        .img_box {
+          display: none;
+        }
+      }
+    }
+
+    .center {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 400px;
+
+      @include res() {
+        gap: $size-gap;
+        width: auto;
+      }
+      strong {
+        position: relative;
+        display: block;
+        font-size: 24px;
+        font-weight: 600;
+        &::after {
+          content: "";
+          display: block;
+          margin: 8px 0 16px 0;
+          width: 80px;
+          height: 2px;
+          background: $color-body;
+        }
+      }
+      ul {
+        li {
+          margin: 0 0 16px 0;
+          line-height: 1.25;
+          span {
+            position: relative;
+            font-size: 14px;
+            color: #c96b06;
+            &::before {
+              content: "";
+              margin: 0 7px 0 4px;
+              display: inline-block;
+              width: 1px;
+              height: 10px;
+              background: $color-gray;
+            }
+          }
+        }
+      }
+    }
+
+    .right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      @include res() {
+        gap: $size-gap;
+      }
+
+      strong {
+        position: relative;
+        display: block;
+        font-size: 24px;
+        font-weight: 600;
+        &::after {
+          content: "";
+          display: block;
+          margin: 8px 0 16px 0;
+          width: 80px;
+          height: 2px;
+          background: $color-body;
+        }
+      }
+      .top {
+        dl {
+          display: flex;
+          @include res() {
+            gap: 8px;
+          }
+          dt {
+            position: relative;
+
+            @include res() {
+              line-height: 1.25;
+            }
+            &::after {
+              content: "";
+              position: absolute;
+              top: 1px;
+              right: 15px;
+              width: 1px;
+              height: 205px;
+              background: $color-gray;
+
+              @include res() {
+                right: 5px;
+                height: 220px;
+              }
+            }
+          }
+          dd {
+            ul {
+              li {
+                margin: 0 0 16px 0;
+                display: flex;
+                flex-direction: column;
+              }
+            }
+            span {
+              font-size: 14px;
+              line-height: 1.5;
+            }
+            .date {
+              color: #c96b06;
+            }
+          }
+        }
+      }
+      .bottom {
+        .icon_wrap {
+          .container {
+            margin: 0 0 16px 0;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+          }
+          .html_icon {
+            width: 58px;
+          }
+          .css_icon {
+            width: 42px;
+          }
+          .scss_icon {
+            width: 55px;
+          }
+          .js_icon {
+            width: 55px;
+          }
+          .jquery_icon {
+            width: 120px;
+          }
+          .php_icon {
+            width: 80px;
+          }
+          .mysql_icon {
+            width: 90px;
+          }
+        }
+      }
+    }
+  }
+}

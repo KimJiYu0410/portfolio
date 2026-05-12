@@ -1,0 +1,152 @@
+.header {
+  position: fixed;
+  top: 50px;
+  left: 2%;
+
+  z-index: 999;
+
+  @include res() {
+    top: 25px;
+    left: 5%;
+  }
+  h1 {
+    a {
+      font-weight: 500;
+      color: $color-white;
+      transition: 0.2s;
+    }
+    &.cb {
+      a {
+        color: $color-body;
+      }
+    }
+  }
+  .gnb {
+    position: fixed;
+    inset: 50% 80px auto auto;
+    transform: translate(0, -50%);
+    @include res() {
+      display: none;
+    }
+    ul {
+      li {
+        margin: 0 0 16px 0;
+        a {
+          position: relative;
+          display: block;
+          width: 8px;
+          height: 8px;
+          background: rgba($color: $color-body, $alpha: 0.3);
+          border-radius: 50%;
+          font-size: 0;
+          transition: 0.5s;
+        }
+        &.on {
+          a {
+            background: $color-body;
+          }
+        }
+      }
+    }
+  }
+
+  .menu_btn {
+    position: fixed;
+    inset: 45px 48px auto auto;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    z-index: 1000;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 23px 5px auto 5px;
+      height: 2px;
+      background: $color-body;
+
+      transition: 0.5s;
+    }
+
+    @include res() {
+      inset: 19px 14px auto auto;
+      width: 40px;
+      height: 40px;
+
+      &::before,
+      &::after {
+        inset: 17px 5px auto 5px;
+      }
+    }
+
+    button {
+      border: none;
+      outline: none;
+      background: transparent;
+
+      &::before {
+        content: "";
+        inset: 7px 5px auto 5px;
+        position: absolute;
+        height: 2px;
+        background: $color-body;
+        opacity: 1;
+
+        transition: 0.5s;
+      }
+
+      &::after {
+        content: "";
+        inset: auto 5px 7px 5px;
+        position: absolute;
+        height: 2px;
+        background: $color-body;
+        opacity: 1;
+
+        transition: 0.5s;
+      }
+
+      @include res() {
+        &::before {
+          inset: 7px 5px auto 5px;
+        }
+
+        &::after {
+          inset: auto 5px 11px 5px;
+        }
+      }
+    }
+
+    &.on {
+      &::before {
+        transform: rotate(45deg);
+      }
+      &::after {
+        transform: rotate(-45deg);
+      }
+      button {
+        &::before,
+        &::after {
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  .wh {
+    &::before,
+    &::after {
+      background: $color-white;
+    }
+    button {
+      &::before {
+        background: $color-white;
+      }
+
+      &::after {
+        background: $color-white;
+      }
+    }
+  }
+}
